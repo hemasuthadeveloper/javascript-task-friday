@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Live Examples</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  section { margin-bottom: 40px; padding: 15px; border: 1px solid #ccc; }
+  input, textarea, button { padding: 8px; margin-top: 8px; display: block; }
+  .error { color: red; font-size: 14px; }
+  .valid { border: 2px solid green; }
+  .invalid { border: 2px solid red; }
+  section { margin-bottom: 40px; padding: 15px; border: 1px solid #ccc; }
+  input, button, textarea, select { padding: 8px; margin-top: 8px; display: block; }
+  .success { color: green; }
+  .highlight { background: yellow; }
+  .tooltip {
+    position: relative;
+    display: inline-block;
+  }
+  .tooltip span {
+    display: none;
+    position: absolute;
+    background: black;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+    top: 25px;
+    left: 0;
+  }
+  .tooltip:hover span { display: block; }
+  .active { background: #d1f7c4; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section>
+<h1>1. Character Count (Input)</h1>
+<input type="text" id="charInput">
+<p>Characters: <span id="charCount">0</span></p>
+</section>
+
+<!-- 2 -->
+<section>
+<h1>2. Change Border While Typing</h1>
+<input type="text" id="borderInput">
+</section>
+
+<!-- 3 -->
+<section>
+<h1>3. Live Text Preview</h1>
+<input type="text" id="previewInput">
+<p id="previewText"></p>
+</section>
+
+<!-- 4 -->
+<section>
+<h1>4. Remaining Characters</h1>
+<textarea id="limitText" maxlength="50"></textarea>
+<p>Remaining: <span id="remain">50</span></p>
+</section>
+
+<!-- 5 -->
+<section>
+<h1>5. Empty Input Error</h1>
+<input type="text" id="emptyCheck">
+<p class="error" id="emptyError"></p>
+</section>
+
+<!-- 6 -->
+<section>
+<h1>6. Enable Button When Filled</h1>
+<input type="text" id="req1">
+<input type="text" id="req2">
+<button id="submitBtn" disabled>Submit</button>
+</section>
+
+<!-- 7 -->
+<section>
+<h1>7. Mouse Position</h1>
+<p id="mousePos"></p>
+</section>
+
+<!-- 8 -->
+<section id="scrollSection" style="height:200px;">
+<h1>8. Background Change on Scroll</h1>
+<p>Scroll the page</p>
+</section>
+
+<!-- 9 -->
+<section>
+<h1>9. Invalid Data Highlight</h1>
+<input type="email" id="emailCheck">
+</section>
+
+<!-- 10 -->
+<section>
+<h1>10. Password Strength</h1>
+<input type="password" id="password">
+<p id="strength"></p>
+</section>
+
+<!-- 11 -->
+<section>
+<h1>11. Counter Every Second</h1>
+<p id="counter">0</p>
+</section>
+
+<!-- 12 -->
+<section>
+<h1>12. Live Clock</h1>
+<p id="clock"></p>
+</section>
+
+<!-- 13 -->
+<section>
+<h1>13. Text Color by Length</h1>
+<input type="text" id="colorText">
+</section>
+
+<!-- 14 -->
+<section>
+<h1>14. Word Count</h1>
+<textarea id="wordText"></textarea>
+<p>Words: <span id="wordCount">0</span></p>
+</section>
+
+<!-- 15 -->
+<section>
+<h1>15. Caps Lock Warning</h1>
+<input type="text" id="capsInput">
+<p id="capsWarn"></p>
+</section>
+
+<!-- 16 -->
+<section>
+<h1>16. Auto Uppercase</h1>
+<input type="text" id="upperInput">
+</section>
+
+<!-- 17 -->
+<section>
+<h1>17. Helper Text on Focus</h1>
+<input type="text" id="helpInput">
+<p id="helper" style="display:none;">Enter your name</p>
+</section>
+
+<!-- 18 -->
+<section>
+<h1>18. Range Slider Value</h1>
+<input type="range" id="range" min="0" max="100">
+<p id="rangeVal">0</p>
+</section>
+
+<!-- 19 -->
+<section>
+<h1>19. Button Press Style</h1>
+<button id="pressBtn">Press Me</button>
+</section>
+
+<!-- 20 -->
+<section>
+<h1>20. Loading Message</h1>
+<button id="loadBtn">Process</button>
+<p id="loading"></p>
+</section>
+
+<!-- 21 -->
+<section>
+<h1>21. Success Message After Valid Input</h1>
+<input type="text" id="successInput">
+<p id="successMsg"></p>
+</section>
+
+<!-- 22 -->
+<section>
+<h1>22. Highlight Matching Search Text</h1>
+<input type="text" id="searchBox">
+<p id="searchText">JavaScript makes web pages interactive</p>
+</section>
+
+<!-- 23 -->
+<section>
+<h1>23. Disable Button When Limit Exceeded</h1>
+<input type="text" id="limitInput">
+<button id="limitBtn">Submit</button>
+</section>
+
+<!-- 24 -->
+<section>
+<h1>24. Dynamic Page Title</h1>
+<input type="text" id="titleInput">
+</section>
+
+<!-- 25 -->
+<section>
+<h1>25. Detect Stop Typing</h1>
+<input type="text" id="stopInput">
+<p id="stopMsg"></p>
+</section>
+
+<!-- 26 -->
+<section>
+<h1>26. Live Form Validation</h1>
+<input type="email" id="liveEmail">
+<p id="emailMsg"></p>
+</section>
+
+<!-- 27 -->
+<section>
+<h1>27. Image Preview Before Upload</h1>
+<input type="file" id="imgInput">
+<img id="previewImg" width="150">
+</section>
+
+<!-- 28 -->
+<section>
+<h1>28. Filter List While Typing</h1>
+<input type="text" id="filterInput">
+<ul id="itemList">
+  <li>Apple</li><li>Banana</li><li>Mango</li><li>Orange</li>
+</ul>
+</section>
+
+<!-- 29 -->
+<section>
+<h1>29. Auto Save Input</h1>
+<input type="text" id="autoSave">
+</section>
+
+<!-- 30 -->
+<section>
+<h1>30. Restore Saved Input</h1>
+<input type="text" id="restoreInput">
+</section>
+
+<!-- 31 -->
+<section>
+<h1>31. Online / Offline Status</h1>
+<p id="netStatus"></p>
+</section>
+
+<!-- 32 -->
+<section>
+<h1>32. Checkbox UI Update</h1>
+<input type="checkbox" id="checkUI"> Accept Terms
+<p id="checkMsg"></p>
+</section>
+
+<!-- 33 -->
+<section>
+<h1>33. Confirmation When All Valid</h1>
+<input type="text" id="conf1">
+<input type="text" id="conf2">
+<p id="confMsg"></p>
+</section>
+
+<!-- 34 -->
+<section>
+<h1>34. Time Spent on Page</h1>
+<p id="timeSpent">0 seconds</p>
+</section>
+
+<!-- 35 -->
+<section>
+<h1>35. Typing Speed</h1>
+<input type="text" id="speedInput">
+<p id="speed"></p>
+</section>
+
+<!-- 36 -->
+<section>
+<h1>36. Layout Change on Resize</h1>
+<p id="resizeMsg"></p>
+</section>
+
+<!-- 37 -->
+<section style="height:200px;">
+<h1>37. Scroll Percentage</h1>
+<p id="scrollPercent"></p>
+</section>
+
+<!-- 38 -->
+<section id="secA">
+<h1>38. Active Section Highlight</h1>
+<p>Scroll to see effect</p>
+</section>
+
+<!-- 39 -->
+<section>
+<h1>39. Disable Fields Based on Selection</h1>
+<select id="toggleSelect">
+  <option value="enable">Enable</option>
+  <option value="disable">Disable</option>
+</select>
+<input type="text" id="toggleInput">
+</section>
+
+<!-- 40 -->
+<section>
+<h1>40. Tooltip on Hover</h1>
+<div class="tooltip">Hover me
+  <span>This is tooltip text</span>
+</div>
+</section>
+
+<!-- 41 -->
+<section>
+<h1>41. Update Multiple UI Elements with One Event</h1>
+<input type="text" id="multiInput">
+<p id="multiText"></p>
+<p id="multiCount"></p>
+</section>
+
+<!-- 42 -->
+<section>
+<h1>42. Live Countdown Timer</h1>
+<p id="countdown"></p>
+</section>
+
+<!-- 43 -->
+<section>
+<h1>43. Dynamic Suggestions While Typing</h1>
+<input type="text" id="suggestInput">
+<p id="suggestions"></p>
+</section>
+
+<!-- 44 -->
+<section>
+<h1>44. Instant Invalid Input Highlight</h1>
+<input type="email" id="instantEmail">
+</section>
+
+<!-- 45 -->
+<section>
+<h1>45. Live Calculation Result</h1>
+<input type="number" id="num1">
+<input type="number" id="num2">
+<p id="sumResult"></p>
+</section>
+
+<!-- 46 -->
+<section>
+<h1>46. Lock Button While Processing</h1>
+<button id="processBtn">Submit</button>
+<p id="processMsg"></p>
+</section>
+
+<!-- 47 -->
+<section>
+<h1>47. Last User Activity Time</h1>
+<p id="lastActivity"></p>
+</section>
+
+<!-- 48 -->
+<section>
+<h1>48. Tab Visibility Change</h1>
+<p id="tabStatus"></p>
+</section>
+
+<!-- 49 -->
+<section>
+<h1>49. Warn Before Leaving with Unsaved Data</h1>
+<input type="text" id="unsavedInput">
+</section>
+
+<!-- 50 -->
+<section>
+<h1>50. Multiple UI Reaction to One Action</h1>
+<button id="reactBtn">Click Me</button>
+<p id="reactText"></p>
+<div id="reactBox" style="width:100px;height:100px;background:#ccc;"></div>
+</section>
+
+
+
+<script>
+/* 1 */
+charInput.oninput = () => charCount.textContent = charInput.value.length;
+
+/* 2 */
+borderInput.oninput = () => borderInput.style.border = "2px solid blue";
+
+/* 3 */
+previewInput.oninput = () => previewText.textContent = previewInput.value;
+
+/* 4 */
+limitText.oninput = () => remain.textContent = 50 - limitText.value.length;
+
+/* 5 */
+emptyCheck.onblur = () => emptyError.textContent =
+  emptyCheck.value === "" ? "Field cannot be empty" : "";
+
+/* 6 */
+function checkReq() {
+  submitBtn.disabled = !(req1.value && req2.value);
+}
+req1.oninput = req2.oninput = checkReq;
+
+/* 7 */
+document.onmousemove = e =>
+  mousePos.textContent = `X: ${e.clientX}, Y: ${e.clientY}`;
+
+/* 8 */
+window.onscroll = () =>
+  scrollSection.style.background =
+  window.scrollY > 100 ? "#d1f7c4" : "white";
+
+/* 9 */
+emailCheck.oninput = () =>
+  emailCheck.className = emailCheck.validity.valid ? "valid" : "invalid";
+
+/* 10 */
+password.oninput = () =>
+  strength.textContent =
+  password.value.length < 6 ? "Weak" :
+  password.value.length < 10 ? "Medium" : "Strong";
+
+/* 11 */
+let c = 0;
+setInterval(() => counter.textContent = ++c, 1000);
+
+/* 12 */
+setInterval(() =>
+  clock.textContent = new Date().toLocaleTimeString(), 1000);
+
+/* 13 */
+colorText.oninput = () =>
+  colorText.style.color =
+  colorText.value.length > 5 ? "green" : "red";
+
+/* 14 */
+wordText.oninput = () =>
+  wordCount.textContent =
+  wordText.value.trim().split(/\s+/).filter(Boolean).length;
+
+/* 15 */
+capsInput.onkeyup = e =>
+  capsWarn.textContent = e.getModifierState("CapsLock")
+  ? "Caps Lock is ON" : "";
+
+/* 16 */
+upperInput.oninput = () =>
+  upperInput.value = upperInput.value.toUpperCase();
+
+/* 17 */
+helpInput.onfocus = () => helper.style.display = "block";
+helpInput.onblur = () => helper.style.display = "none";
+
+/* 18 */
+range.oninput = () => rangeVal.textContent = range.value;
+
+/* 19 */
+pressBtn.onmousedown = () => pressBtn.style.background = "orange";
+pressBtn.onmouseup = () => pressBtn.style.background = "";
+
+/* 20 */
+loadBtn.onclick = () => {
+  loading.textContent = "Loading...";
+  setTimeout(() => loading.textContent = "Done!", 2000);
+};
+
+/* 21 */
+successInput.oninput = () =>
+  successMsg.textContent = successInput.value.length > 3 ? "Valid Input ✔" : "";
+
+/* 22 */
+searchBox.oninput = () => {
+  let txt = "JavaScript makes web pages interactive";
+  let val = searchBox.value;
+  searchText.innerHTML = val
+    ? txt.replace(val, `<span class="highlight">${val}</span>`)
+    : txt;
+};
+
+/* 23 */
+limitInput.oninput = () =>
+  limitBtn.disabled = limitInput.value.length > 5;
+
+/* 24 */
+titleInput.oninput = () =>
+  document.title = titleInput.value || "JS Demo";
+
+/* 25 */
+let typingTimer;
+stopInput.oninput = () => {
+  clearTimeout(typingTimer);
+  stopMsg.textContent = "";
+  typingTimer = setTimeout(() => stopMsg.textContent = "Stopped typing", 1000);
+};
+
+/* 26 */
+liveEmail.oninput = () =>
+  emailMsg.textContent = liveEmail.validity.valid ? "Valid Email" : "Invalid Email";
+
+/* 27 */
+imgInput.onchange = e =>
+  previewImg.src = URL.createObjectURL(e.target.files[0]);
+
+/* 28 */
+filterInput.oninput = () => {
+  [...itemList.children].forEach(li =>
+    li.style.display = li.textContent
+    .toLowerCase().includes(filterInput.value.toLowerCase())
+    ? "block" : "none");
+};
+
+/* 29 */
+autoSave.oninput = () =>
+  localStorage.setItem("savedText", autoSave.value);
+
+/* 30 */
+restoreInput.value = localStorage.getItem("savedText") || "";
+
+/* 31 */
+function updateNet() {
+  netStatus.textContent = navigator.onLine ? "Online" : "Offline";
+}
+window.ononline = window.onoffline = updateNet;
+updateNet();
+
+/* 32 */
+checkUI.onchange = () =>
+  checkMsg.textContent = checkUI.checked ? "Checked" : "Unchecked";
+
+/* 33 */
+function confirmAll() {
+  confMsg.textContent =
+    conf1.value && conf2.value ? "All fields valid ✔" : "";
+}
+conf1.oninput = conf2.oninput = confirmAll;
+
+/* 34 */
+let seconds = 0;
+setInterval(() =>
+  timeSpent.textContent = ++seconds + " seconds", 1000);
+
+/* 35 */
+let startTime;
+speedInput.onfocus = () => startTime = Date.now();
+speedInput.oninput = () =>
+  speed.textContent =
+  (speedInput.value.length /
+  ((Date.now() - startTime) / 1000)).toFixed(2) + " cps";
+
+/* 36 */
+window.onresize = () =>
+  resizeMsg.textContent = window.innerWidth < 600
+  ? "Mobile View" : "Desktop View";
+
+/* 37 */
+window.onscroll = () =>
+  scrollPercent.textContent =
+  Math.round((window.scrollY /
+  (document.body.scrollHeight - innerHeight)) * 100) + "%";
+
+/* 38 */
+window.addEventListener("scroll", () =>
+  secA.classList.toggle("active", window.scrollY > secA.offsetTop - 50));
+
+/* 39 */
+toggleSelect.onchange = () =>
+  toggleInput.disabled = toggleSelect.value === "disable";
+
+/* 41 */
+multiInput.oninput = () => {
+  multiText.textContent = multiInput.value;
+  multiCount.textContent = "Length: " + multiInput.value.length;
+};
+
+/* 42 */
+const targetTime = new Date().getTime() + 60000;
+setInterval(() => {
+  let diff = targetTime - new Date().getTime();
+  countdown.textContent = diff > 0
+    ? Math.floor(diff / 1000) + " seconds remaining"
+    : "Time's up!";
+}, 1000);
+
+/* 43 */
+const words = ["Apple", "Banana", "Mango", "Orange"];
+suggestInput.oninput = () =>
+  suggestions.textContent = words
+    .filter(w => w.toLowerCase().startsWith(suggestInput.value.toLowerCase()))
+    .join(", ");
+
+/* 44 */
+instantEmail.oninput = () =>
+  instantEmail.className =
+  instantEmail.validity.valid ? "valid" : "invalid";
+
+/* 45 */
+function calc() {
+  sumResult.textContent =
+    "Result: " + ((+num1.value || 0) + (+num2.value || 0));
+}
+num1.oninput = num2.oninput = calc;
+
+/* 46 */
+processBtn.onclick = () => {
+  processBtn.disabled = true;
+  processMsg.textContent = "Processing...";
+  setTimeout(() => {
+    processMsg.textContent = "Completed!";
+    processBtn.disabled = false;
+  }, 2000);
+};
+
+/* 47 */
+function updateActivity() {
+  lastActivity.textContent = "Last activity: " + new Date().toLocaleTimeString();
+}
+document.onmousemove = document.onkeydown = updateActivity;
+
+/* 48 */
+document.addEventListener("visibilitychange", () =>
+  tabStatus.textContent =
+  document.hidden ? "Tab is hidden" : "Tab is active");
+
+/* 49 */
+let isSaved = false;
+unsavedInput.oninput = () => isSaved = false;
+window.onbeforeunload = () =>
+  isSaved ? null : "You have unsaved changes";
+
+/* 50 */
+reactBtn.onclick = () => {
+  reactText.textContent = "Button Clicked!";
+  reactBox.style.background = "lightgreen";
+  document.body.style.background = "#f0f8ff";
+};
+
+
+
+</script>
+
+
+</body>
+</html>
